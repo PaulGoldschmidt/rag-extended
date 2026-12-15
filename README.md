@@ -17,9 +17,8 @@ ollama pull gemma2:9b-instruct-q4_K_M
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Knowledge sources are NOT included (licensing) — add at least one first,
-# e.g. drop your own PDFs into ingest/sources/<name>/ with a MANIFEST.yaml.
-python -m ingest.convert_pdf
+# Builds the index from the bundled demo articles (ingest/sources/demo_artikel/).
+# Other sources are licensed third-party content: see linux-cli/README.md.
 python -m ingest.ingest
 python cli.py
 ```
@@ -28,11 +27,11 @@ Details, available sources and how to add your own: [`linux-cli/README.md`](linu
 
 ## Stack
 
-Ollama (Gemma 2) · BAAI/bge-m3 embeddings · Chroma · LangChain — no cloud backend, no API keys.
+Ollama (Gemma 2), BAAI/bge-m3 embeddings, Chroma and LangChain. No cloud backend, no API keys.
 
 ## Authors
 
-Mohamed Camara · Paul Goldschmidt · Mika Niedieck
+Mohamed Camara, Paul Goldschmidt, Mika Niedieck
 
 ## License
 

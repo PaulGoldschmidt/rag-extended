@@ -1,0 +1,12 @@
+source_id: "demo_artikel"
+source_title: "Demo-Artikel rag-extended (Linux-Einstieg)"
+source_url: "https://github.com/PaulGoldschmidt/rag-extended"
+license: "MIT"
+language: "de, en"
+retrieved_at: "2026-12-15"
+notes: |
+  25 kurze Artikel, eigens für dieses Repo geschrieben (KI-gestützt erstellt),
+  je einer zu jeder Frage in eval/dataset.yaml. Deutsch und englisch gemischt,
+  damit die mehrsprachige Suche (bge-m3) sichtbar wird. Damit läuft die
+  Pipeline direkt nach dem Klonen. Für echte Projekte durch geprüfte Quellen
+  ersetzen oder ergänzen.

@@ -143,7 +143,8 @@ def build(append: bool) -> int:
             print(f"[übersprungen, schon im Index] {manifest.source_id}")
             continue
 
-        md_files = sorted(src_dir.rglob("*.md"))
+        # README.md beschreibt die Quelle, ist kein Wissensinhalt.
+        md_files = sorted(p for p in src_dir.rglob("*.md") if p.name != "README.md")
         if not md_files:
             print(f"[leer] {manifest.source_id}: keine .md gefunden")
             continue

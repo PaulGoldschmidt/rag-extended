@@ -7,14 +7,18 @@ der Platte.
 
 Alle Befehle unten werden im Ordner `linux-cli/` ausgeführt.
 
-## Wichtig: Wissensquellen sind nicht enthalten
+## Wissensquellen
 
-Aus Lizenzgründen liegen im Repo nur die *Beschreibungen* der Quellen
-(`ingest/sources/<id>/MANIFEST.yaml` + `README.md`), nicht die Inhalte.
-Vor dem ersten Start mindestens eine Quelle befüllen:
+Direkt nach dem Klonen enthalten ist nur `ingest/sources/demo_artikel/`:
+25 kurze, eigens geschriebene Artikel (deutsch und englisch, MIT), je
+einer zu jeder Frage im Testdatensatz. Damit funktionieren Ingest, REPL
+und Evaluation sofort.
 
-- **Am schnellsten:** eigene PDF oder Markdown-Dateien als neue Quelle
-  einbinden (siehe [Eigene Quelle hinzufügen](#eigene-quelle-hinzufügen)).
+Alle anderen Quellen liegen aus Lizenzgründen nur als *Beschreibung*
+im Repo (`MANIFEST.yaml` + `README.md`) und müssen selbst befüllt werden:
+
+- eigene PDF oder Markdown-Dateien als neue Quelle
+  (siehe [Eigene Quelle hinzufügen](#eigene-quelle-hinzufügen)).
 - ubuntuusers.de per mitgeliefertem Scraper
   (`ingest/sources/ubuntuusers_de/README.md`).
 - Ubuntu-Hilfe, Arch Wiki, Linux-Mint-Handbuch: Anleitungen im

@@ -191,3 +191,4 @@ linux-cli/ingest/sources/*/*
 !linux-cli/ingest/sources/*/README.md
 !linux-cli/ingest/sources/ubuntuusers_de/scrape.py
 !linux-cli/ingest/sources/ubuntuusers_de/seeds.yaml
+!linux-cli/ingest/sources/demo_artikel/*.md
