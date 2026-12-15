@@ -30,6 +30,10 @@ Details, available sources and how to add your own: [`linux-cli/README.md`](linu
 
 Ollama (Gemma 2) · BAAI/bge-m3 embeddings · Chroma · LangChain — no cloud backend, no API keys.
 
+## Authors
+
+Mohamed Camara · Paul Goldschmidt · Mika Niedieck
+
 ## License
 
 Code: [MIT](LICENSE). Third-party knowledge sources keep their own licenses and are not redistributed here; see each `MANIFEST.yaml`.
