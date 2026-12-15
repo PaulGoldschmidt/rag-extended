@@ -1,0 +1,12 @@
+source_id: "linux_for_dummies"
+source_title: "Linux For Dummies, 7th Edition"
+source_url: "https://www.wiley.com/en-us/Linux+For+Dummies%2C+7th+Edition-p-9780470116494"
+license: "© Wiley — urheberrechtlich geschützt, nicht im Repo enthalten"
+language: "en"
+retrieved_at: ""
+notes: |
+  Kommerzielles Buch, daher nicht im Repo. Wer eine eigene Kopie besitzt:
+  PDF in dieses Verzeichnis legen und `python -m ingest.convert_pdf`
+  ausführen. Ohne das Buch wird die Quelle beim Ingest übersprungen;
+  Fragen in eval/dataset.yaml, die diese Quelle erwarten, schneiden beim
+  Citation-Match dann schlechter ab.

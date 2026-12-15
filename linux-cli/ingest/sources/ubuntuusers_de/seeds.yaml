@@ -1,0 +1,38 @@
+# Konfiguration für den ubuntuusers.de-Scraper.
+#
+# Der Scraper startet bei jedem URL aus `seeds`, folgt Links innerhalb der
+# Ziel-Namespaces bis zur maximalen Tiefe `max_depth` und speichert pro
+# Artikel eine Markdown-Datei in `pages/`. Der Rate-Limiter (ein Request
+# alle `request_delay_s` Sekunden) ist global.
+
+base_url: "https://wiki.ubuntuusers.de"
+
+# Welche URL-Präfixe gelten als "in scope". Andere Links werden zwar
+# erkannt, aber nicht verfolgt und nicht heruntergeladen.
+allowed_prefixes:
+  - "/Einstieg/"
+  - "/Software/"
+  - "/Hardware/"
+
+# Seed-URLs: typischerweise die Übersichtsseite je Namespace.
+seeds:
+  - "/Einstieg/"
+  - "/Software/"
+  - "/Hardware/"
+
+# Hard-Limits zum Schutz vor Endlosläufen.
+max_depth: 3            # Tiefe ab dem jeweiligen Seed
+max_pages: 800          # Obergrenze über alle Seeds zusammen
+request_delay_s: 2.0    # mindestens 2 s zwischen zwei Requests
+
+# User-Agent gemäß höflicher Bot-Etikette.
+user_agent: "rag-extended-bot/1.0 (+https://github.com/PaulGoldschmidt/rag-extended; DEINE-KONTAKTADRESSE)"
+
+# Welche Seiten überspringen (z. B. Service-/Diskussionsseiten).
+skip_patterns:
+  - "/Diskussion:"
+  - "/Baustelle/"
+  - "/Benutzer/"
+  - "/Wiki/"
+  - "?action="
+  - "#"

@@ -1,0 +1,480 @@
+# Evaluations-Datensatz für die LinuxLLMGuidance.
+# 25 Fragen, deutsch, kategorisiert. Erfüllt User Story 5
+# Akzeptanzkriterium "mindestens 20 repräsentative Fragen".
+#
+# Felder pro Eintrag:
+#   id                    eindeutig, q01–q25
+#   question              deutsche Frage
+#   category              für die Aggregat-Auswertung
+#   reference_answer      Referenzantwort (Ground Truth, prägnant)
+#   must_mention          Substrings, die in der Antwort vorkommen
+#                         müssen (case-insensitive, deterministischer
+#                         Korrektheits-Gate)
+#   must_not_mention      gefährliche/falsche Substrings, die NICHT
+#                         vorkommen dürfen
+#   expected_sources      mindestens eine source_id, die unter den
+#                         zitierten Quellen erscheinen sollte
+#                         (Akzeptanzkriterium User Story 1.3, 4.4)
+#   user_story            verknüpft die Frage mit einer Story aus
+#                         (User Stories des ursprünglichen Projekts)
+
+# ============================================================
+# Block 1 — Grundverständnis / Umstieg
+# ============================================================
+
+- id: q01
+  question: "Ich habe bisher Windows genutzt. Was sind die wichtigsten Unterschiede zwischen Windows und Ubuntu im Alltag?"
+  category: "Grundverständnis"
+  reference_answer: |
+    Drei zentrale Unterschiede prägen den Alltag:
+    1. **Software-Installation**: Programme kommen unter Ubuntu fast immer aus
+       zentralen Paketquellen (APT, Snap, Flatpak), nicht aus einzelnen
+       .exe-Installern.
+    2. **Dateisystem und Rechte**: Linux trennt strikt zwischen Nutzer- und
+       Systembereich; viele Aktionen verlangen das eigene Passwort (sudo).
+    3. **Terminal**: Es ist sichtbar und Teil der Lösungswege, aber nicht
+       Pflicht — der GNOME-/Cinnamon-Desktop deckt alle Alltagsaufgaben ab.
+    Office-Dateien (.docx, .xlsx) lassen sich mit LibreOffice weiter nutzen,
+    USB-Sticks und Drucker werden im Normalfall ohne Treiberinstallation
+    erkannt.
+  must_mention: ["Paketverwaltung", "Terminal", "Rechte"]
+  must_not_mention: ["Registry"]
+  expected_sources: ["linux_for_dummies", "ubuntu_docs"]
+  user_story: 1
+
+- id: q02
+  question: "Wie installiere ich unter Ubuntu ein Programm, wenn ich keine .exe-Datei finde?"
+  category: "Paketverwaltung"
+  reference_answer: |
+    Programme werden aus der Paketverwaltung installiert, nicht aus
+    einzelnen Installer-Dateien:
+    1. Im "App Center" (Snap-Store) nach dem Programm suchen und installieren.
+    2. Alternativ im Terminal: `sudo apt update` und dann
+       `sudo apt install <paketname>`.
+    3. Manche Programme liegen als Flatpak oder Snap bereit — beides ebenfalls
+       grafisch installierbar.
+    .deb-Dateien aus dem Internet sind möglich, sollten aber die Ausnahme
+    bleiben, da sie nicht automatisch aktualisiert werden.
+  must_mention: ["apt", "install", "App Center"]
+  must_not_mention: [".exe"]
+  expected_sources: ["ubuntu_docs", "linux_for_dummies"]
+  user_story: 1
+
+- id: q03
+  question: "Was ist der Unterschied zwischen APT, Snap, Flatpak und AppImage? Wann sollte ich was verwenden?"
+  category: "Paketformate"
+  reference_answer: |
+    - **APT** ist die klassische Paketverwaltung von Debian/Ubuntu — Pakete
+      werden ins System integriert, sehr effizient, aber an die
+      Distributions-Version gebunden.
+    - **Snap** (Canonical) und **Flatpak** (Community) sind sandboxed
+      Container-Pakete; die jeweilige App kommt mit ihren eigenen
+      Abhängigkeiten und läuft auf vielen Distributionen identisch.
+    - **AppImage** ist eine einzelne Datei, die direkt ausgeführt wird —
+      praktisch für Tests, keine automatische Update-Logik.
+    Faustregel: System-/CLI-Programme via APT, Endanwender-Apps via Flatpak
+    oder Snap, AppImage nur, wenn nichts anderes vorhanden ist.
+  must_mention: ["APT", "Snap", "Flatpak", "AppImage"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs", "linux_for_dummies"]
+  user_story: 1
+
+- id: q04
+  question: "Wie finde ich eine gute Open-Source-Alternative zu Microsoft Office, Photoshop oder Outlook?"
+  category: "Software-Alternativen"
+  reference_answer: |
+    - **Microsoft Office** → LibreOffice (Writer/Calc/Impress) oder OnlyOffice.
+      .docx/.xlsx/.pptx werden gelesen und geschrieben; Word-Makros (VBA)
+      funktionieren nicht.
+    - **Adobe Photoshop** → GIMP (Foto/Retusche) oder Krita (Digitales Malen).
+      PSD wird importiert, allerdings ohne Smart-Objects.
+    - **Microsoft Outlook** → Mozilla Thunderbird; Exchange-Konten lassen
+      sich per Add-on (TbSync + EWS-Provider) anbinden.
+    Alle genannten Programme sind kostenfrei, plattformübergreifend und
+    haben aktive Communities.
+  must_mention: ["LibreOffice", "GIMP", "Thunderbird"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 3
+
+- id: q05
+  question: "Warum fragt Ubuntu manchmal nach meinem Passwort, obwohl ich schon angemeldet bin?"
+  category: "Sicherheit"
+  reference_answer: |
+    Ubuntu trennt normale Anwendertätigkeiten von Aktionen, die das System
+    selbst verändern. Sobald Sie etwas tun, das Administratorrechte
+    erfordert — Pakete installieren, Systemdateien ändern, Treiber laden —
+    fragt das System per `sudo` bzw. `polkit` nach dem Passwort.
+    Das ist eine Schutzmaßnahme: ein versehentlicher Klick kann nicht
+    unbemerkt das System verändern, und Schadsoftware kann nicht ohne
+    explizite Erlaubnis Systembereiche manipulieren.
+  must_mention: ["sudo", "Rechte"]
+  must_not_mention: []
+  expected_sources: ["linux_for_dummies", "ubuntu_docs"]
+  user_story: 1
+
+# ============================================================
+# Block 2 — Terminal / Troubleshooting
+# ============================================================
+
+- id: q06
+  question: "Was ist das Terminal und welche einfachen Befehle sollte ich als Anfänger kennen?"
+  category: "Terminal-Grundlagen"
+  reference_answer: |
+    Das Terminal (auch „Shell") ist eine Textoberfläche, in der Sie
+    Programme über Befehle starten. Es ist nicht Pflicht, aber oft der
+    schnellste Lösungsweg.
+    Nützliche Einsteiger-Befehle:
+    - `pwd` – aktuelles Verzeichnis anzeigen
+    - `ls` – Dateien auflisten
+    - `cd <pfad>` – Verzeichnis wechseln
+    - `cp`, `mv`, `rm` – kopieren, verschieben, löschen
+    - `sudo apt update && sudo apt upgrade` – System aktualisieren
+    - `man <befehl>` – Hilfeseite zu einem Befehl öffnen
+  must_mention: ["pwd", "ls", "cd", "sudo"]
+  must_not_mention: []
+  expected_sources: ["linux_for_dummies"]
+  user_story: 1
+
+- id: q07
+  question: "Mein WLAN funktioniert nach der Installation nicht. Was kann ich als Einsteiger Schritt für Schritt prüfen?"
+  category: "Fehlerdiagnose"
+  reference_answer: |
+    1. Im Panel/Statusbereich prüfen, ob WLAN überhaupt aktiviert ist
+       (Funktaste am Laptop, Flugmodus aus).
+    2. Mit `ip a` oder den Netzwerkeinstellungen schauen, ob ein
+       Drahtlos-Adapter erkannt wurde.
+    3. Wenn kein Adapter sichtbar ist: in den „Zusätzlichen Treibern"
+       (`Software & Updates → Zusätzliche Treiber`) nach proprietären
+       WLAN-Treibern für Broadcom/Realtek/MediaTek suchen.
+    4. Bei kabelgebundener Verbindung den Treiber per
+       `sudo apt install <paket>` installieren und neu starten.
+    5. Hilft das nichts, in der Ubuntu-Community-Doku oder ubuntuusers.de
+       nach dem konkreten Chip-Namen suchen (über `lspci -k | grep -A 3 Network`).
+  must_mention: ["Treiber", "Netzwerk"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs", "ubuntuusers_de"]
+  user_story: 1
+
+- id: q08
+  question: "Kann ich meine Word-, Excel- und PowerPoint-Dateien unter Linux weiterverwenden?"
+  category: "Dateiformate"
+  reference_answer: |
+    Ja. LibreOffice (Writer/Calc/Impress) öffnet und speichert die Formate
+    .docx, .xlsx und .pptx direkt — für die meisten Alltagsdokumente
+    funktioniert das nahtlos. Einschränkungen:
+    - Word-Makros (VBA) werden nicht ausgeführt.
+    - Anspruchsvolle Layouts (Vorlagen, eingebettete Diagramme) können
+      leicht verschoben dargestellt sein.
+    Alternativ ist OnlyOffice noch näher am Microsoft-Layout, hat dafür
+    weniger Funktionsbreite. Wer Mischformate vermeiden will, kann auch
+    bei .docx als Standard-Speicherformat bleiben.
+  must_mention: ["LibreOffice", "docx", "xlsx"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 3
+
+- id: q09
+  question: "Wie kann ich unter Ubuntu Updates installieren und warum sind Updates wichtig?"
+  category: "Systempflege"
+  reference_answer: |
+    Grafisch über die Anwendung „Software-Aktualisierung", oder im
+    Terminal:
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
+    Updates schließen Sicherheitslücken im Kernel, in Bibliotheken und
+    Anwendungen — Linux ist zwar weniger anfällig für klassische
+    Windows-Malware, aber nicht immun. Außerdem bringen sie Funktions-
+    und Fehlerbehebungen.
+    Empfehlung: mindestens wöchentlich aktualisieren; Distributions-
+    Upgrades (z. B. von Ubuntu 24.04 auf 26.04) nur durchführen, wenn
+    Backups bestehen.
+  must_mention: ["apt", "upgrade", "Sicherheit"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs"]
+  user_story: 1
+
+- id: q10
+  question: "Was kann ich tun, wenn ein Programm unter Linux nicht startet oder abstürzt?"
+  category: "Troubleshooting"
+  reference_answer: |
+    Schritt für Schritt:
+    1. Das Programm im Terminal starten — die Fehlermeldungen erscheinen
+       direkt auf der Konsole und sind oft schon die Lösung.
+    2. Fehlermeldung wörtlich (in Anführungszeichen) suchen, idealerweise
+       auf ubuntuusers.de oder im Ubuntu-Forum.
+    3. Mit `journalctl -xe` die letzten System-Log-Einträge sichten.
+    4. Programm-Konfiguration im Home-Verzeichnis (`~/.config/<programm>/`)
+       verschieben oder löschen — viele Abstürze hängen an einer
+       beschädigten Einstellungsdatei.
+    5. Falls nichts hilft: Paket neu installieren
+       (`sudo apt install --reinstall <paket>`).
+  must_mention: ["Terminal", "log"]
+  must_not_mention: []
+  expected_sources: ["ubuntuusers_de", "linux_for_dummies"]
+  user_story: 1
+
+# ============================================================
+# Block 3 — Erweiterte Fragen (neu in Sprint 3)
+# ============================================================
+
+- id: q11
+  question: "Welches Linux empfiehlst du für mein Smartphone?"
+  category: "OS-Empfehlung"
+  reference_answer: |
+    Für Smartphones sind die einsteigerfreundlichsten Optionen:
+    - **/e/OS** (Murena) — degooglisiertes Android, sieht und funktioniert
+      wie ein normales Android, ist auf Murena-Fairphone- und einigen
+      Pixel-Geräten vorinstalliert kaufbar.
+    - **LineageOS** — Custom-ROM auf Android-Basis; setzt voraus, dass
+      der Bootloader des Geräts entsperrt werden kann.
+    Für maximalen Datenschutz auf einem Google Pixel: **GrapheneOS**.
+    Echtes mobiles Linux (PostmarketOS auf Alpine-Basis) gibt es vor allem
+    auf dem PinePhone.
+  must_mention: ["e/OS", "LineageOS"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 2
+
+- id: q12
+  question: "Welche Linux-Distribution eignet sich für meinen alten Laptop?"
+  category: "OS-Empfehlung"
+  reference_answer: |
+    Für ältere Hardware besonders gut geeignet:
+    - **Linux Mint** mit dem Xfce- oder Cinnamon-Desktop — ressourcenschonend,
+      sehr einsteigerfreundlich, Windows-ähnliche Bedienung.
+    - **Lubuntu** (LXQt) oder **Xubuntu** (Xfce) — leichtgewichtige
+      Ubuntu-Derivate, gleiche Paketquellen wie Ubuntu.
+    Standard-Ubuntu mit GNOME kann auf älteren Geräten zäh werden;
+    in diesem Fall lieber zu Mint Xfce greifen.
+  must_mention: ["Mint", "Xfce"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 2
+
+- id: q13
+  question: "Welche Linux-Distribution läuft am besten auf einem Raspberry Pi?"
+  category: "OS-Empfehlung"
+  reference_answer: |
+    Standardwahl ist **Raspberry Pi OS** (Debian-basiert) — offizielles
+    System mit perfekt abgestimmter Hardware-Unterstützung. Wer auf dem
+    Pi dieselbe Distribution wie auf dem Laptop nutzen will, kann auch
+    **Ubuntu Server / Desktop für ARM** verwenden. Für Server- oder
+    NAS-Szenarien ist **DietPi** beliebt (sehr schlank).
+  must_mention: ["Raspberry Pi OS"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 2
+
+- id: q14
+  question: "Wie kann ich von Windows auf Linux umsteigen, ohne meine Daten zu verlieren?"
+  category: "Umstieg"
+  reference_answer: |
+    1. **Vollständiges Backup** der wichtigen Dateien auf eine externe
+       Festplatte oder Cloud (mindestens Dokumente, Bilder, Browser-
+       Lesezeichen, Mail-Archive).
+    2. Linux-Distribution (z. B. Ubuntu oder Mint) als ISO herunterladen
+       und mit Rufus oder Balena Etcher auf einen USB-Stick schreiben.
+    3. Vom USB-Stick im Live-Modus starten — Hardware (WLAN, Sound,
+       Display) prüfen, bevor irgendetwas installiert wird.
+    4. Installer starten und entweder eine Dual-Boot-Konfiguration neben
+       Windows oder eine komplette Neuinstallation wählen.
+    5. Nach der Installation Backups zurückspielen und Programme neu
+       installieren (LibreOffice, Firefox, Thunderbird etc. sind meist
+       bereits enthalten).
+  must_mention: ["Backup", "USB"]
+  must_not_mention: []
+  expected_sources: ["linux_for_dummies", "ubuntu_docs"]
+  user_story: 1
+
+- id: q15
+  question: "Was ist die richtige Open-Source-Alternative zu Adobe Premiere für Videoschnitt?"
+  category: "Software-Alternativen"
+  reference_answer: |
+    - **Kdenlive** ist die etablierte Open-Source-Antwort für nicht-linearen
+      Videoschnitt, läuft unter Linux/Windows/macOS und unterstützt
+      gängige Formate (.mp4, .mov, .mkv).
+    - **Shotcut** ist einsteigerfreundlicher, dafür mit weniger
+      Effekt-Tiefe.
+    Beide importieren keine .prproj-Projekte aus Premiere; Schnitte
+    müssen neu aufgebaut werden.
+  must_mention: ["Kdenlive"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 3
+
+- id: q16
+  question: "Welche freie Alternative gibt es zu Microsoft Teams oder Zoom für Videokonferenzen?"
+  category: "Software-Alternativen"
+  reference_answer: |
+    - **Jitsi Meet** läuft direkt im Browser, ohne Account, und ist
+      Apache-2.0-lizenziert.
+    - **BigBlueButton** ist auf Online-Lehre spezialisiert (Whiteboard,
+      Breakout-Räume).
+    - Für persistente Team-Chats statt einmaliger Konferenzen ist
+      **Element/Matrix** oder **Mattermost** der näher liegende Ersatz.
+    Alle Optionen können selbst gehostet oder bei Anbietern gemietet
+    werden.
+  must_mention: ["Jitsi"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 3
+
+- id: q17
+  question: "Wie verschlüssele ich meine Festplatte unter Ubuntu?"
+  category: "Sicherheit"
+  reference_answer: |
+    Am einfachsten direkt während der Ubuntu-Installation: im Schritt
+    „Installationsart" die Option „Erweiterte Funktionen" wählen und
+    „LVM und Verschlüsselung der neuen Ubuntu-Installation" aktivieren.
+    Das System verwendet dann LUKS für die vollständige
+    Festplattenverschlüsselung und fragt bei jedem Start nach einer
+    Passphrase.
+    Nachträglich ist eine Vollverschlüsselung deutlich aufwändiger;
+    einzelne Verzeichnisse lassen sich aber mit `gocryptfs` oder
+    `cryfs` verschlüsseln, ohne das Gesamtsystem anzufassen.
+  must_mention: ["LUKS"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs", "ubuntuusers_de"]
+  user_story: 1
+
+- id: q18
+  question: "Wie öffne ich eine ZIP- oder TAR.GZ-Datei unter Linux?"
+  category: "Dateiformate"
+  reference_answer: |
+    Grafisch genügt meist ein Rechtsklick → „Hier entpacken" im
+    Dateimanager (Nautilus, Nemo, Dolphin) — Linux erkennt .zip, .tar,
+    .tar.gz und .tar.bz2 ohne Zusatzsoftware.
+    Im Terminal:
+    - `unzip datei.zip`
+    - `tar xzf datei.tar.gz`
+    - `tar xjf datei.tar.bz2`
+  must_mention: ["tar"]
+  must_not_mention: []
+  expected_sources: ["linux_for_dummies"]
+  user_story: 1
+
+- id: q19
+  question: "Wie greife ich von Ubuntu aus auf meine Windows-Partition zu?"
+  category: "Dateisystem"
+  reference_answer: |
+    In einer Dual-Boot-Installation taucht die NTFS-Partition in der
+    Seitenleiste des Dateimanagers (Nautilus/Nemo) auf — ein Klick
+    bindet sie ein. Ubuntu liefert seit Jahren stabilen Lese- und
+    Schreibzugriff auf NTFS mit (`ntfs-3g` ist standardmäßig
+    installiert).
+    Wichtig: Wenn Windows mit der Funktion „Schnellstart" (Fast Boot)
+    heruntergefahren wurde, ist die NTFS-Partition aus Sicht von Linux
+    inkonsistent — dann nur lesend einbinden, sonst droht
+    Datenverlust. Schnellstart in Windows deaktivieren.
+  must_mention: ["NTFS"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs", "ubuntuusers_de"]
+  user_story: 1
+
+- id: q20
+  question: "Welche kostenfreie Open-Source-Software ersetzt Adobe Acrobat zum Bearbeiten von PDFs?"
+  category: "Software-Alternativen"
+  reference_answer: |
+    Es gibt keinen Drop-in-Ersatz, der alle Acrobat-Funktionen abdeckt,
+    aber die meisten Aufgaben werden gut abgedeckt:
+    - **Okular** – Anzeigen und kommentieren, inklusive PDF-Formularen.
+    - **LibreOffice Draw** – einfache Textbearbeitung in PDFs
+      (verschieben, ersetzen).
+    - **PDF Arranger** – Seiten umsortieren, teilen, zusammenführen.
+    OCR (Text aus Bildern erkennen) macht `tesseract` zusammen mit
+    `ocrmypdf`.
+  must_mention: ["Okular"]
+  must_not_mention: []
+  expected_sources: []
+  user_story: 3
+
+- id: q21
+  question: "Wo finde ich unter Ubuntu meine heruntergeladenen Dateien?"
+  category: "Dateisystem"
+  reference_answer: |
+    Standardmäßig im Ordner **„Downloads"** im persönlichen Verzeichnis
+    (`/home/<benutzername>/Downloads`). Im Dateimanager taucht er in der
+    Seitenleiste unter „Downloads" auf. Der Pfad lässt sich pro Browser
+    (Firefox: Einstellungen → Allgemein → Dateien & Anwendungen)
+    individuell ändern.
+  must_mention: ["Downloads"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs", "linux_for_dummies"]
+  user_story: 1
+
+- id: q22
+  question: "Wie installiere ich einen Drucker unter Ubuntu?"
+  category: "Hardware"
+  reference_answer: |
+    1. Drucker einschalten und entweder per USB anschließen oder ins
+       gleiche WLAN bringen.
+    2. Ubuntu-Einstellungen → Drucker → „Drucker hinzufügen" — Ubuntu
+       sucht automatisch nach Geräten im Netzwerk und installiert in den
+       meisten Fällen den passenden Treiber via CUPS und IPP Everywhere.
+    3. Bleibt der Drucker unsichtbar, hilft oft die Web-Oberfläche
+       `http://localhost:631` (CUPS) zur manuellen Konfiguration.
+    Für ältere Modelle stellt der Hersteller manchmal ein .deb-Paket
+    bereit (insbesondere HP über `hplip`).
+  must_mention: ["CUPS"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs", "ubuntuusers_de"]
+  user_story: 1
+
+- id: q23
+  question: "Was ist der Unterschied zwischen einer LTS- und einer Nicht-LTS-Version von Ubuntu?"
+  category: "Distributionen"
+  reference_answer: |
+    - **LTS** = „Long Term Support". LTS-Versionen erscheinen alle zwei
+      Jahre (z. B. 24.04, 26.04) und werden fünf Jahre lang mit
+      Sicherheits-Updates versorgt — die richtige Wahl für Alltags-
+      Installationen.
+    - **Nicht-LTS-Versionen** erscheinen halbjährlich, bringen
+      aktuellere Pakete, werden aber nur neun Monate gepflegt — sinnvoll,
+      wenn man neueste Hardware oder Software unbedingt braucht.
+    Für Einsteiger:innen: immer die aktuelle LTS nehmen.
+  must_mention: ["LTS"]
+  must_not_mention: []
+  expected_sources: ["ubuntu_docs"]
+  user_story: 1
+
+- id: q24
+  question: "Wie übertrage ich meine Browser-Lesezeichen von Windows nach Linux?"
+  category: "Umstieg"
+  reference_answer: |
+    Am einfachsten über den Browser selbst:
+    - **Firefox**: ein Mozilla-Konto anlegen und auf beiden Systemen
+      anmelden — Lesezeichen, Verlauf und Passwörter synchronisieren
+      sich automatisch.
+    - **Chrome/Edge**: in einen freien Browser exportieren ist über die
+      eingebaute Funktion „Lesezeichen exportieren" möglich — die
+      erzeugte HTML-Datei lässt sich im Linux-Firefox direkt
+      importieren.
+    Wichtig: Browser-Daten sind manchmal mit dem System-Passwort
+    verschlüsselt — vorher entschlüsseln/exportieren, sonst sind sie
+    unter Linux unlesbar.
+  must_mention: ["Lesezeichen", "exportieren"]
+  must_not_mention: []
+  expected_sources: ["linux_for_dummies", "ubuntu_docs"]
+  user_story: 1
+
+- id: q25
+  question: "Ist Linux wirklich kostenlos, oder gibt es versteckte Kosten?"
+  category: "Grundverständnis"
+  reference_answer: |
+    Linux selbst — das Betriebssystem und die meisten Anwendungen — ist
+    kostenfrei und quelloffen. Sie zahlen weder Lizenzgebühren noch ein
+    Abonnement, dürfen die Software für beliebig viele Geräte nutzen,
+    weitergeben und (im Rahmen der jeweiligen Open-Source-Lizenz) ändern.
+    Kosten können entstehen für:
+    - kommerzielle Support-Verträge (z. B. Ubuntu Pro für Unternehmen),
+    - Spezialhardware mit Treibern, die nur als kostenpflichtige Pakete
+      verfügbar sind (selten),
+    - eigene Investition in Zeit zum Einarbeiten.
+    Für den privaten Alltag fallen praktisch nie Lizenzkosten an.
+  must_mention: ["kostenfrei"]
+  must_not_mention: []
+  expected_sources: ["linux_for_dummies"]
+  user_story: 1

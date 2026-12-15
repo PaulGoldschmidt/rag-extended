@@ -1,0 +1,11 @@
+source_id: "ubuntu_docs"
+source_title: "Ubuntu Help (help.ubuntu.com)"
+source_url: "https://help.ubuntu.com/"
+license: "CC-BY-SA-3.0"
+language: "en"
+retrieved_at: ""        # bei Befüllung setzen
+notes: |
+  Statisches Archiv von help.ubuntu.com (Community-Dokumentation).
+  Befüllung: Snapshot oder Mirror der help.ubuntu.com-Seiten als
+  Markdown unter dieses Verzeichnis legen. Bei HTML-Quellen vor der
+  Ingestion mit pandoc nach Markdown wandeln.

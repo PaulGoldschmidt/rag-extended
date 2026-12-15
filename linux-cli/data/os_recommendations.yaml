@@ -1,0 +1,158 @@
+# Linux-/Open-Source-Betriebssystem-Empfehlungen nach Geräteklasse.
+# Erfüllt User Story 2 ("Passendes Open-Source-Betriebssystem finden").
+#
+# Struktur:
+#   <device_class>:
+#     - name:                  Distribution
+#       url:                   offizielle Projektseite
+#       license:               kurz
+#       beginner_friendly:     true/false (für Reihenfolge im Output)
+#       preinstalled_devices:  Liste konkreter Geräte, auf denen das OS
+#                              vorinstalliert verkauft wird (leer = nur
+#                              selbst installieren)
+#       notes:                 kurzer Satz mit Stärken/Schwächen
+#
+# Geräteklassen-Schlüssel werden auch als Schlüsselwörter benutzt
+# (siehe rag/os_recommender.py): laptop, desktop, smartphone, tablet,
+# server, raspberrypi.
+
+laptop:
+  - name: "Ubuntu"
+    url: "https://ubuntu.com/desktop"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: ["Dell XPS Developer Edition", "Lenovo ThinkPad (ausgewählte Modelle)", "TUXEDO-Geräte", "System76 (USA)"]
+    notes: "Größte Anwender-Community im deutschsprachigen Raum, sehr breite Hardware-Unterstützung, halbjährliche Releases (LTS alle zwei Jahre)."
+
+  - name: "Linux Mint"
+    url: "https://linuxmint.com/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: []
+    notes: "Basiert auf Ubuntu, klassische Desktop-Oberfläche (Cinnamon) im Stil von Windows 7/10 — der einfachste Einstieg für Umsteiger:innen."
+
+  - name: "Fedora Workstation"
+    url: "https://fedoraproject.org/workstation/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: ["Lenovo ThinkPad (ausgewählte Modelle)", "Slimbook"]
+    notes: "Schnelle Release-Kadenz (halbjährlich) mit aktuellen Paketen, GNOME-Desktop."
+
+  - name: "openSUSE Leap"
+    url: "https://www.opensuse.org/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: false
+    preinstalled_devices: []
+    notes: "YaST als grafisches Admin-Werkzeug, stabil; Einstiegshürde etwas höher als Mint/Ubuntu."
+
+  - name: "Debian"
+    url: "https://www.debian.org/"
+    license: "DFSG-konform"
+    beginner_friendly: false
+    preinstalled_devices: []
+    notes: "Sehr stabil und konservativ; für Einsteiger:innen erst auf den zweiten Blick attraktiv, dafür ohne kommerzielles Steuerungsinteresse."
+
+desktop:
+  - name: "Linux Mint"
+    url: "https://linuxmint.com/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: []
+    notes: "Empfohlene Einsteiger-Distribution für klassische Desktops; Cinnamon-Oberfläche im Stil von Windows."
+  - name: "Ubuntu"
+    url: "https://ubuntu.com/desktop"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: ["System76 (USA)", "TUXEDO-Geräte"]
+    notes: "Wie bei Laptops die Standardwahl; gute Hardware-Erkennung."
+  - name: "Fedora Workstation"
+    url: "https://fedoraproject.org/workstation/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: []
+    notes: "Aktuelles Paketrepertoire, gut für moderne Hardware."
+
+smartphone:
+  - name: "/e/OS (Murena)"
+    url: "https://e.foundation/"
+    license: "diverse (AOSP-Basis)"
+    beginner_friendly: true
+    preinstalled_devices: ["Murena Fairphone 4", "Murena Fairphone 5", "Murena One", "Murena Pixel-Modelle"]
+    notes: "De-googletes Android, optisch und funktional sehr nah an Standard-Android; bereits vorinstalliert kaufbar."
+
+  - name: "LineageOS"
+    url: "https://lineageos.org/"
+    license: "Apache-2.0 / AOSP"
+    beginner_friendly: false
+    preinstalled_devices: []
+    notes: "Custom-ROM auf Android-Basis; setzt voraus, dass der Bootloader des Geräts entsperrt werden kann."
+
+  - name: "GrapheneOS"
+    url: "https://grapheneos.org/"
+    license: "MIT / AOSP"
+    beginner_friendly: false
+    preinstalled_devices: []
+    notes: "Sicherheits- und Datenschutz-fokussiert, ausschließlich für Google-Pixel-Geräte; Einrichtung erfordert technisches Vorwissen."
+
+  - name: "PostmarketOS"
+    url: "https://postmarketos.org/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: false
+    preinstalled_devices: ["PinePhone (Pro)"]
+    notes: "Echtes Linux (auf Alpine-Basis) für Smartphones; experimentell, gut auf PinePhone."
+
+tablet:
+  - name: "Ubuntu Touch"
+    url: "https://ubuntu-touch.io/"
+    license: "GPL-3.0"
+    beginner_friendly: true
+    preinstalled_devices: ["PinePhone Pro", "Volla Tablet"]
+    notes: "Tablet-optimierte Linux-Oberfläche, gepflegt von der UBports-Community."
+
+  - name: "/e/OS"
+    url: "https://e.foundation/"
+    license: "diverse (AOSP-Basis)"
+    beginner_friendly: true
+    preinstalled_devices: ["Murena Pixel Tablet (ausgewählt)"]
+    notes: "Wie auf dem Smartphone — gleiche Erfahrung, sofern das Gerät unterstützt wird."
+
+  - name: "Fedora (GNOME) für ARM-Tablets"
+    url: "https://fedoraproject.org/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: false
+    preinstalled_devices: []
+    notes: "Klassisches Linux auf Convertibles und einigen Tablets; Touch-Bedienung ist Bonus, kein Hauptziel."
+
+server:
+  - name: "Debian"
+    url: "https://www.debian.org/"
+    license: "DFSG-konform"
+    beginner_friendly: true
+    preinstalled_devices: []
+    notes: "Standard im Hosting-Bereich; sehr stabil und konservativ."
+  - name: "Ubuntu Server LTS"
+    url: "https://ubuntu.com/server"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: []
+    notes: "Solide Default-Wahl, gepflegte LTS-Versionen mit fünf Jahren Support."
+  - name: "AlmaLinux / Rocky Linux"
+    url: "https://almalinux.org/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: false
+    preinstalled_devices: []
+    notes: "RHEL-kompatibel, geeignet für Enterprise-Umgebungen mit klaren Lebenszyklen."
+
+raspberrypi:
+  - name: "Raspberry Pi OS"
+    url: "https://www.raspberrypi.com/software/"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: []
+    notes: "Offizielles Debian-basiertes OS für den Raspberry Pi mit gut abgestimmter Hardware-Unterstützung."
+  - name: "Ubuntu (für Raspberry Pi)"
+    url: "https://ubuntu.com/download/raspberry-pi"
+    license: "diverse (GPL etc.)"
+    beginner_friendly: true
+    preinstalled_devices: []
+    notes: "Reguläre Ubuntu-Erfahrung auf ARM; gut, wenn man dieselbe Distro wie auf dem Laptop nutzen will."

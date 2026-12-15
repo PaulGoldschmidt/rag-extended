@@ -1,0 +1,847 @@
+# Kuratierter Katalog von Open-Source-Alternativen zu verbreiteter
+# kommerzieller Software.  Ziel: deterministische, prüfbare Antworten
+# auf User Story 3 ("Open-Source-Alternativen zu gewohnter Software").
+#
+# Felder pro Eintrag:
+#   commercial:    Name des kommerziellen Originals
+#   category:      Kurzschlagwort (für Intent-Klassifikation)
+#   keywords:      weitere Trigger (Markennamen, Synonyme)
+#   alternatives:  Liste von Empfehlungen
+#     name:        Name des freien Programms
+#     url:         offizielle Projektseite
+#     license:     SPDX-Bezeichner oder Kurzform
+#     platforms:   ["linux", "windows", "macos", "web"]
+#     file_compat:
+#       read:      Liste unterstützter Eingabeformate (mit Punkt)
+#       write:     Liste unterstützter Ausgabeformate
+#       caveats:   Freitext — typische Einschränkungen
+#
+# Hinweis: Dateikompatibilitäts-Angaben sind sorgfältig recherchiert,
+# aber nicht von uns getestet.  Caveats benennen die wichtigsten
+# bekannten Grenzen, ohne sie zu beschönigen.
+
+# ---------------------- Office ----------------------
+
+- commercial: "Microsoft Word"
+  category: "Textverarbeitung"
+  keywords: ["word", "winword", "docx"]
+  alternatives:
+    - name: "LibreOffice Writer"
+      url: "https://www.libreoffice.org/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".docx", ".doc", ".odt", ".rtf", ".txt"]
+        write: [".docx", ".odt", ".pdf", ".rtf"]
+        caveats: "Komplexe Word-Makros (VBA) werden nicht ausgeführt; Formatierung anspruchsvoller Vorlagen kann leicht abweichen."
+    - name: "OnlyOffice Desktop Editors"
+      url: "https://www.onlyoffice.com/desktop.aspx"
+      license: "AGPL-3.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".docx", ".odt", ".rtf", ".txt", ".html"]
+        write: [".docx", ".odt", ".pdf"]
+        caveats: "Sehr nahe an Word-Layout, dafür kleinere Funktionsbreite als LibreOffice."
+
+- commercial: "Microsoft Excel"
+  category: "Tabellenkalkulation"
+  keywords: ["excel", "xlsx", "tabellenkalkulation"]
+  alternatives:
+    - name: "LibreOffice Calc"
+      url: "https://www.libreoffice.org/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".xlsx", ".xls", ".ods", ".csv"]
+        write: [".xlsx", ".ods", ".csv", ".pdf"]
+        caveats: "Excel-Makros (VBA) und Power-Query/Power-Pivot werden nicht unterstützt."
+    - name: "Gnumeric"
+      url: "http://www.gnumeric.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux"]
+      file_compat:
+        read:  [".xlsx", ".xls", ".ods", ".csv"]
+        write: [".xlsx", ".ods", ".csv"]
+        caveats: "Schlank und schnell, aber GTK-only und reduzierte Diagramm-Vielfalt."
+
+- commercial: "Microsoft PowerPoint"
+  category: "Präsentation"
+  keywords: ["powerpoint", "pptx", "präsentation"]
+  alternatives:
+    - name: "LibreOffice Impress"
+      url: "https://www.libreoffice.org/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".pptx", ".ppt", ".odp"]
+        write: [".pptx", ".odp", ".pdf"]
+        caveats: "Animationen und Übergänge können in komplexen PPTX-Folien abweichend dargestellt werden."
+
+- commercial: "Microsoft Outlook"
+  category: "E-Mail"
+  keywords: ["outlook", "exchange", "email", "e-mail"]
+  alternatives:
+    - name: "Mozilla Thunderbird"
+      url: "https://www.thunderbird.net/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".eml", ".mbox", ".ics", ".vcf"]
+        write: [".eml", ".mbox", ".ics", ".vcf"]
+        caveats: "Exchange/Microsoft-365-Kalender benötigen den Add-on TbSync + Provider for Exchange ActiveSync."
+    - name: "Evolution"
+      url: "https://wiki.gnome.org/Apps/Evolution"
+      license: "LGPL-2.1-or-later"
+      platforms: ["linux"]
+      file_compat:
+        read:  [".eml", ".mbox", ".ics", ".vcf"]
+        write: [".eml", ".mbox", ".ics", ".vcf"]
+        caveats: "Native EWS-Anbindung an Exchange möglich (Paket evolution-ews)."
+
+- commercial: "Microsoft OneNote"
+  category: "Notizen"
+  keywords: ["onenote", "notizbuch"]
+  alternatives:
+    - name: "Joplin"
+      url: "https://joplinapp.org/"
+      license: "AGPL-3.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  [".md", ".enex", ".jex"]
+        write: [".md", ".pdf", ".jex"]
+        caveats: "Kein nativer .one-Import — OneNote-Notizen vorab z. B. nach Evernote/Markdown exportieren."
+    - name: "Logseq"
+      url: "https://logseq.com/"
+      license: "AGPL-3.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".md", ".org"]
+        write: [".md", ".pdf"]
+        caveats: "Outliner-Konzept (block-orientiert), andere Bedienlogik als OneNote."
+
+- commercial: "Microsoft Access"
+  category: "Datenbank-Frontend"
+  keywords: ["access", "mdb", "datenbank"]
+  alternatives:
+    - name: "LibreOffice Base"
+      url: "https://www.libreoffice.org/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".accdb", ".mdb", ".odb"]
+        write: [".odb"]
+        caveats: "Lesen von Access-Dateien ist begrenzt; produktive Migration über ODBC oder Datenexport empfohlen."
+
+# ---------------------- Bild / Grafik ----------------------
+
+- commercial: "Adobe Photoshop"
+  category: "Bildbearbeitung (Raster)"
+  keywords: ["photoshop", "psd", "bildbearbeitung"]
+  alternatives:
+    - name: "GIMP"
+      url: "https://www.gimp.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".psd", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".xcf"]
+        write: [".png", ".jpg", ".tif", ".pdf", ".xcf"]
+        caveats: "PSD-Import ohne Smart-Objects; einige Photoshop-Filter fehlen."
+    - name: "Krita"
+      url: "https://krita.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".psd", ".kra", ".png", ".jpg", ".tif"]
+        write: [".kra", ".png", ".jpg", ".tif", ".psd"]
+        caveats: "Stärken bei digitalem Zeichnen; für Foto-Retusche ist GIMP meist die bessere Wahl."
+
+- commercial: "Adobe Illustrator"
+  category: "Bildbearbeitung (Vektor)"
+  keywords: ["illustrator", "ai", "vektorgrafik"]
+  alternatives:
+    - name: "Inkscape"
+      url: "https://inkscape.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".svg", ".ai", ".eps", ".pdf"]
+        write: [".svg", ".pdf", ".eps", ".png"]
+        caveats: ".ai wird nur gelesen, wenn die Datei eine PDF-Kompatibilitätsschicht enthält."
+
+- commercial: "Adobe Lightroom"
+  category: "Fotoverwaltung"
+  keywords: ["lightroom", "raw", "fotos"]
+  alternatives:
+    - name: "Darktable"
+      url: "https://www.darktable.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".raw", ".cr2", ".nef", ".arw", ".dng", ".jpg", ".tiff"]
+        write: [".jpg", ".tiff", ".png", ".dng"]
+        caveats: "Lightroom-Kataloge können nicht direkt importiert werden; Bilder + Sidecar (.xmp) wandern, Entwicklungen meist nicht."
+    - name: "RawTherapee"
+      url: "https://rawtherapee.com/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".raw", ".cr2", ".nef", ".arw", ".dng", ".jpg", ".tiff"]
+        write: [".jpg", ".tiff", ".png"]
+        caveats: "Sehr stark bei RAW-Demosaicing, jedoch ohne integrierte Foto-Bibliothek."
+
+- commercial: "Adobe InDesign"
+  category: "Desktop-Publishing"
+  keywords: ["indesign", "indd", "satz"]
+  alternatives:
+    - name: "Scribus"
+      url: "https://www.scribus.net/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".sla", ".pdf"]
+        write: [".sla", ".pdf", ".eps"]
+        caveats: "Kein nativer .indd-Import; für PDF/X-Druckvorstufe sehr gut geeignet."
+
+- commercial: "CorelDRAW"
+  category: "Bildbearbeitung (Vektor)"
+  keywords: ["coreldraw", "cdr"]
+  alternatives:
+    - name: "Inkscape"
+      url: "https://inkscape.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".cdr", ".svg", ".pdf"]
+        write: [".svg", ".pdf", ".eps", ".png"]
+        caveats: "CDR-Import seit Inkscape 1.0 vorhanden, kann aber komplexe Effekte verlieren."
+
+# ---------------------- Video / Audio ----------------------
+
+- commercial: "Adobe Premiere Pro"
+  category: "Videoschnitt"
+  keywords: ["premiere", "videoschnitt"]
+  alternatives:
+    - name: "Kdenlive"
+      url: "https://kdenlive.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".mp4", ".mov", ".mkv", ".avi", ".webm"]
+        write: [".mp4", ".mkv", ".webm"]
+        caveats: "Keine direkte .prproj-Migration; Schnittprojekte aus Premiere müssen neu aufgebaut werden."
+    - name: "Shotcut"
+      url: "https://www.shotcut.com/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".mp4", ".mov", ".mkv", ".avi"]
+        write: [".mp4", ".mkv", ".webm"]
+        caveats: "Niedrigere Einstiegshürde als Kdenlive, dafür weniger Effekt-Tiefe."
+
+- commercial: "Adobe After Effects"
+  category: "Motion Graphics"
+  keywords: ["after effects", "ae", "motion"]
+  alternatives:
+    - name: "Natron"
+      url: "https://natrongithub.github.io/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".png", ".tif", ".exr", ".mov", ".mp4"]
+        write: [".png", ".exr", ".mov", ".mp4"]
+        caveats: "Compositing à la Nuke; keine AE-Projektkompatibilität."
+    - name: "Blender (VSE/Compositor)"
+      url: "https://www.blender.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".png", ".tif", ".exr", ".mov", ".mp4"]
+        write: [".png", ".exr", ".mov", ".mp4"]
+        caveats: "Eierlegende Wollmilchsau (3D+VFX+VSE); steilere Lernkurve."
+
+- commercial: "Adobe Audition"
+  category: "Audiobearbeitung"
+  keywords: ["audition", "audio"]
+  alternatives:
+    - name: "Audacity"
+      url: "https://www.audacityteam.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".wav", ".mp3", ".flac", ".ogg", ".aup3"]
+        write: [".wav", ".mp3", ".flac", ".ogg", ".aup3"]
+        caveats: "Multi-Track-Editor mit großem Effekt-Repertoire; Spektral-Reparatur weniger komfortabel als Audition."
+    - name: "Ardour"
+      url: "https://ardour.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".wav", ".flac", ".ardour"]
+        write: [".wav", ".flac", ".ardour"]
+        caveats: "Vollwertige DAW; klassischer für Musikproduktion als Podcast-Edit."
+
+# ---------------------- PDF / Lesen ----------------------
+
+- commercial: "Adobe Acrobat Pro"
+  category: "PDF-Bearbeitung"
+  keywords: ["acrobat", "pdf"]
+  alternatives:
+    - name: "Okular"
+      url: "https://okular.kde.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".pdf", ".djvu", ".epub", ".cbz"]
+        write: [".pdf"]
+        caveats: "Kommentare und Annotationen werden inzwischen nativ in PDF gespeichert; Formularsignierung ist Basisniveau."
+    - name: "LibreOffice Draw"
+      url: "https://www.libreoffice.org/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".pdf", ".odg", ".svg"]
+        write: [".pdf", ".odg", ".svg"]
+        caveats: "Für leichte PDF-Editierung (Text verschieben/ersetzen) brauchbar, kein OCR."
+    - name: "PDF Arranger"
+      url: "https://github.com/pdfarranger/pdfarranger"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows"]
+      file_compat:
+        read:  [".pdf"]
+        write: [".pdf"]
+        caveats: "Spezialisiert auf Seiten umordnen/teilen/zusammenführen — kein Texteditor."
+
+# ---------------------- Kommunikation ----------------------
+
+- commercial: "Microsoft Teams"
+  category: "Chat & Videokonferenz"
+  keywords: ["teams", "videokonferenz", "chat"]
+  alternatives:
+    - name: "Element (Matrix)"
+      url: "https://element.io/"
+      license: "AGPL-3.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Eigenes Matrix-Protokoll; föderiert. Für Bridge zu Teams existieren Drittlösungen."
+    - name: "Mattermost"
+      url: "https://mattermost.com/"
+      license: "MIT / AGPL-3.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Selbst hosten oder Cloud-Edition; sehr nah an Slack-Bedienung."
+
+- commercial: "Zoom"
+  category: "Videokonferenz"
+  keywords: ["zoom", "videokonferenz"]
+  alternatives:
+    - name: "Jitsi Meet"
+      url: "https://jitsi.org/"
+      license: "Apache-2.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Direkt im Browser nutzbar, kein Account nötig; Skalierbarkeit hängt vom gewählten Server ab."
+    - name: "BigBlueButton"
+      url: "https://bigbluebutton.org/"
+      license: "LGPL-3.0"
+      platforms: ["web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Spezialisiert auf Online-Lehre (Whiteboard, Breakout-Räume)."
+
+- commercial: "Slack"
+  category: "Team-Chat"
+  keywords: ["slack"]
+  alternatives:
+    - name: "Mattermost"
+      url: "https://mattermost.com/"
+      license: "MIT / AGPL-3.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Migration: Slack-Workspace-Export wird unterstützt."
+    - name: "Rocket.Chat"
+      url: "https://rocket.chat/"
+      license: "MIT"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Großer Funktionsumfang inkl. Sprachanrufe, dafür gefühlt langsamer als Mattermost."
+
+- commercial: "Skype"
+  category: "Videoanruf"
+  keywords: ["skype", "voip"]
+  alternatives:
+    - name: "Jami"
+      url: "https://jami.net/"
+      license: "GPL-3.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Vollständig peer-to-peer, kein zentrales Konto nötig."
+    - name: "Linphone"
+      url: "https://www.linphone.org/"
+      license: "GPL-3.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "SIP-basiert; klassischer Telefonie-Anwendungsfall."
+
+- commercial: "WhatsApp"
+  category: "Messenger"
+  keywords: ["whatsapp", "messenger"]
+  alternatives:
+    - name: "Signal"
+      url: "https://signal.org/"
+      license: "AGPL-3.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Konto an Telefonnummer gebunden; Ende-zu-Ende-verschlüsselt."
+
+# ---------------------- Browser ----------------------
+
+- commercial: "Microsoft Edge"
+  category: "Webbrowser"
+  keywords: ["edge", "browser"]
+  alternatives:
+    - name: "Mozilla Firefox"
+      url: "https://www.mozilla.org/firefox/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".html", ".pdf"]
+        write: []
+        caveats: "Lesezeichen-Import aus Edge via HTML-Datei."
+    - name: "Chromium"
+      url: "https://www.chromium.org/"
+      license: "BSD-3-Clause"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".html"]
+        write: []
+        caveats: "Quelloffene Basis von Chrome/Edge ohne Google-spezifische Dienste."
+
+- commercial: "Google Chrome"
+  category: "Webbrowser"
+  keywords: ["chrome"]
+  alternatives:
+    - name: "Mozilla Firefox"
+      url: "https://www.mozilla.org/firefox/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".html", ".pdf"]
+        write: []
+        caveats: "Sync-Konto bei Mozilla statt Google; Tracker-Schutz standardmäßig aktiv."
+
+# ---------------------- Cloud & Backup ----------------------
+
+- commercial: "Microsoft OneDrive"
+  category: "Cloud-Speicher"
+  keywords: ["onedrive", "cloud"]
+  alternatives:
+    - name: "Nextcloud"
+      url: "https://nextcloud.com/"
+      license: "AGPL-3.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Selbst hosten oder bei einem Provider mieten; integriert Office-Editor, Kalender, Kontakte."
+    - name: "Syncthing"
+      url: "https://syncthing.net/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Peer-to-peer, ohne zentralen Server — anderes Modell als klassische Cloud."
+
+- commercial: "Dropbox"
+  category: "Cloud-Speicher"
+  keywords: ["dropbox"]
+  alternatives:
+    - name: "Nextcloud"
+      url: "https://nextcloud.com/"
+      license: "AGPL-3.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Funktional sehr nah an Dropbox, plus Office-/Kalender-Module."
+
+- commercial: "Google Drive"
+  category: "Cloud-Office"
+  keywords: ["google drive", "google docs"]
+  alternatives:
+    - name: "Nextcloud + Collabora Online"
+      url: "https://nextcloud.com/collaboraonline/"
+      license: "AGPL-3.0 / MPL-2.0"
+      platforms: ["web"]
+      file_compat:
+        read:  [".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"]
+        write: [".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"]
+        caveats: "Vollständige Browser-Office-Suite; benötigt eigene Server-Installation."
+    - name: "CryptPad"
+      url: "https://cryptpad.org/"
+      license: "AGPL-3.0"
+      platforms: ["web"]
+      file_compat:
+        read:  [".md", ".docx", ".odt"]
+        write: [".md", ".docx", ".pdf"]
+        caveats: "Ende-zu-Ende-verschlüsselt; Funktionsumfang schlanker."
+
+- commercial: "Apple Time Machine"
+  category: "Backup"
+  keywords: ["time machine", "backup"]
+  alternatives:
+    - name: "BorgBackup"
+      url: "https://www.borgbackup.org/"
+      license: "BSD-3-Clause"
+      platforms: ["linux", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "CLI-basiert, deduplizierend, verschlüsselt; Cron-Job statt grafischer Zeitleiste."
+    - name: "Vorta (Borg-GUI)"
+      url: "https://vorta.borgbase.com/"
+      license: "GPL-3.0"
+      platforms: ["linux", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Grafische Oberfläche für BorgBackup mit Zeitplan-Editor."
+    - name: "Déjà Dup"
+      url: "https://wiki.gnome.org/Apps/DejaDup"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Standard-Backup unter Ubuntu/GNOME, sehr einsteigerfreundlich."
+
+# ---------------------- Entwicklung ----------------------
+
+- commercial: "Microsoft Visual Studio Code"
+  category: "Code-Editor"
+  keywords: ["vscode", "vs code", "editor"]
+  alternatives:
+    - name: "VSCodium"
+      url: "https://vscodium.com/"
+      license: "MIT"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Reine MIT-Build von VS Code ohne Microsoft-Telemetrie; Microsoft-Erweiterungs-Marketplace nicht offiziell verfügbar."
+    - name: "GNU Emacs"
+      url: "https://www.gnu.org/software/emacs/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Komplett andere Bedienlogik; viel zu erweitern."
+
+- commercial: "Notepad++"
+  category: "Code-Editor"
+  keywords: ["notepad++", "editor"]
+  alternatives:
+    - name: "Kate"
+      url: "https://kate-editor.org/"
+      license: "LGPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Mehrsprachige Syntax-Hervorhebung, Sitzungen, eingebaute Terminal-Ansicht."
+    - name: "Geany"
+      url: "https://www.geany.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Sehr leichtgewichtig; kleine IDE-Funktionen ohne große Frameworks."
+
+- commercial: "JetBrains IntelliJ IDEA"
+  category: "IDE"
+  keywords: ["intellij", "jetbrains", "ide"]
+  alternatives:
+    - name: "Eclipse IDE"
+      url: "https://www.eclipse.org/"
+      license: "EPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Klassische Java-IDE, sehr erweiterbar; UI-Modernität geringer."
+    - name: "Apache NetBeans"
+      url: "https://netbeans.apache.org/"
+      license: "Apache-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Solide Maven-Integration, gute Java-/PHP-Unterstützung."
+
+- commercial: "GitHub Desktop"
+  category: "Git-GUI"
+  keywords: ["github desktop", "git"]
+  alternatives:
+    - name: "GitKraken (proprietär — Hinweis)"
+      url: "https://www.gitkraken.com/"
+      license: "Proprietär"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Hier zur Information — ist NICHT freie Software; bitte nicht empfehlen."
+    - name: "GitG"
+      url: "https://wiki.gnome.org/Apps/Gitg"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "GNOME-Git-Viewer mit Commit- und Branch-Diff."
+    - name: "Sublime Merge — Hinweis"
+      url: "https://www.sublimemerge.com/"
+      license: "Proprietär"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Nicht freie Software; nur zur Vollständigkeit erwähnt."
+
+# ---------------------- Passwort & Sicherheit ----------------------
+
+- commercial: "1Password"
+  category: "Passwortmanager"
+  keywords: ["1password", "passwortmanager"]
+  alternatives:
+    - name: "KeePassXC"
+      url: "https://keepassxc.org/"
+      license: "GPL-2.0/3.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".kdbx", ".kdb", ".csv"]
+        write: [".kdbx", ".csv"]
+        caveats: "1Password kann Tresore als .1pif exportieren; Import in KeePassXC dann via CSV."
+    - name: "Bitwarden (Self-Hosted / Vaultwarden)"
+      url: "https://github.com/dani-garcia/vaultwarden"
+      license: "AGPL-3.0"
+      platforms: ["web", "linux", "windows", "macos"]
+      file_compat:
+        read:  [".json", ".csv"]
+        write: [".json", ".csv"]
+        caveats: "Vaultwarden ist die Rust-Reimplementierung des Bitwarden-Backends, ressourcenarm."
+
+- commercial: "LastPass"
+  category: "Passwortmanager"
+  keywords: ["lastpass"]
+  alternatives:
+    - name: "Bitwarden"
+      url: "https://bitwarden.com/"
+      license: "GPL-3.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  [".json", ".csv"]
+        write: [".json", ".csv"]
+        caveats: "LastPass-Export (CSV) wird direkt unterstützt."
+
+# ---------------------- Diagramme / Mindmaps ----------------------
+
+- commercial: "Microsoft Visio"
+  category: "Diagramme"
+  keywords: ["visio", "diagramm"]
+  alternatives:
+    - name: "draw.io / drawio-desktop"
+      url: "https://github.com/jgraph/drawio-desktop"
+      license: "Apache-2.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  [".drawio", ".xml", ".vsdx"]
+        write: [".drawio", ".xml", ".png", ".pdf", ".svg"]
+        caveats: ".vsdx-Import deckt einfache bis mittlere Diagramme zuverlässig ab."
+    - name: "LibreOffice Draw"
+      url: "https://www.libreoffice.org/"
+      license: "MPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".vsd", ".vsdx", ".odg", ".svg"]
+        write: [".odg", ".pdf", ".svg"]
+        caveats: "Visio-Lesen vorhanden; kein Schreiben nach Visio."
+
+- commercial: "MindManager"
+  category: "Mind-Mapping"
+  keywords: ["mindmanager", "mindmap"]
+  alternatives:
+    - name: "Freeplane"
+      url: "https://www.freeplane.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".mm", ".mmx"]
+        write: [".mm", ".pdf", ".png", ".html"]
+        caveats: "Fork des klassischen FreeMind; .mm-Format kompatibel zu vielen Tools."
+
+# ---------------------- Medienkonsum ----------------------
+
+- commercial: "Windows Media Player"
+  category: "Mediaplayer"
+  keywords: ["media player", "videoplayer"]
+  alternatives:
+    - name: "VLC media player"
+      url: "https://www.videolan.org/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".mp4", ".mkv", ".avi", ".mov", ".webm", ".mp3", ".flac", ".ogg", ".wav"]
+        write: []
+        caveats: "Spielt praktisch alles ab; auch DVD/Blu-ray (ohne BD+-Kopierschutz)."
+    - name: "mpv"
+      url: "https://mpv.io/"
+      license: "GPL-2.0+"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".mp4", ".mkv", ".webm", ".mp3", ".flac"]
+        write: []
+        caveats: "Minimalistische Oberfläche, sehr saubere Wiedergabe und Skript-Erweiterbarkeit."
+
+- commercial: "Apple iTunes"
+  category: "Musikverwaltung"
+  keywords: ["itunes", "musik"]
+  alternatives:
+    - name: "Strawberry"
+      url: "https://www.strawberrymusicplayer.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".mp3", ".flac", ".ogg", ".m4a", ".wav"]
+        write: []
+        caveats: "Bibliotheks-orientierter Player im Stil des klassischen iTunes."
+    - name: "Rhythmbox"
+      url: "https://wiki.gnome.org/Apps/Rhythmbox"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux"]
+      file_compat:
+        read:  [".mp3", ".flac", ".ogg", ".m4a"]
+        write: []
+        caveats: "Standard unter GNOME."
+
+# ---------------------- Antivirus ----------------------
+
+- commercial: "Norton 360 / McAfee"
+  category: "Antivirus"
+  keywords: ["norton", "mcafee", "antivirus", "virenscanner"]
+  alternatives:
+    - name: "ClamAV"
+      url: "https://www.clamav.net/"
+      license: "GPL-2.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  []
+        write: []
+        caveats: "Eher als Server-/Mail-Scanner relevant; unter Linux ist das Risiko klassischer Windows-Malware ohnehin gering."
+
+# ---------------------- 3D / CAD ----------------------
+
+- commercial: "Autodesk AutoCAD"
+  category: "CAD (2D/3D)"
+  keywords: ["autocad", "cad", "dwg"]
+  alternatives:
+    - name: "LibreCAD"
+      url: "https://librecad.org/"
+      license: "GPL-2.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".dxf"]
+        write: [".dxf"]
+        caveats: "Reines 2D-CAD; DWG nur über Umweg DXF."
+    - name: "FreeCAD"
+      url: "https://www.freecad.org/"
+      license: "LGPL-2.1-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".step", ".stp", ".iges", ".stl", ".dxf"]
+        write: [".step", ".iges", ".stl", ".dxf"]
+        caveats: "Parametrische 3D-Modellierung; DWG-Lesen über zusätzlichen Converter."
+
+- commercial: "Autodesk Maya / 3DS Max"
+  category: "3D-Animation"
+  keywords: ["maya", "3ds max", "3d"]
+  alternatives:
+    - name: "Blender"
+      url: "https://www.blender.org/"
+      license: "GPL-3.0-or-later"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".fbx", ".obj", ".dae", ".gltf", ".stl"]
+        write: [".fbx", ".obj", ".gltf", ".usd", ".stl"]
+        caveats: "Industrie-tauglich für Modellierung, Sculpting, Rendering, Animation; FBX-Import nicht 1:1."
+
+# ---------------------- Virtualisierung ----------------------
+
+- commercial: "VMware Workstation / Parallels"
+  category: "Virtualisierung"
+  keywords: ["vmware", "parallels", "vm"]
+  alternatives:
+    - name: "VirtualBox"
+      url: "https://www.virtualbox.org/"
+      license: "GPL-2.0 (Hauptprodukt); ext. Pack proprietär"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".vdi", ".vmdk", ".vhd", ".ova", ".ovf"]
+        write: [".vdi", ".vmdk", ".ova"]
+        caveats: "VMDK-Migration aus VMware funktioniert in der Regel direkt; Extension Pack nicht GPL."
+    - name: "GNOME Boxes / virt-manager (KVM/QEMU)"
+      url: "https://wiki.gnome.org/Apps/Boxes"
+      license: "GPL-2.0/3.0"
+      platforms: ["linux"]
+      file_compat:
+        read:  [".qcow2", ".vdi", ".vmdk", ".iso"]
+        write: [".qcow2"]
+        caveats: "Native Linux-Virtualisierung mit sehr guter Performance."
+
+# ---------------------- Buchhaltung / Finanzen ----------------------
+
+- commercial: "Intuit QuickBooks"
+  category: "Buchhaltung"
+  keywords: ["quickbooks", "buchhaltung"]
+  alternatives:
+    - name: "GnuCash"
+      url: "https://www.gnucash.org/"
+      license: "GPL-2.0/3.0"
+      platforms: ["linux", "windows", "macos"]
+      file_compat:
+        read:  [".qif", ".ofx", ".csv", ".gnucash"]
+        write: [".qif", ".ofx", ".csv", ".gnucash"]
+        caveats: "Doppelte Buchführung; Migrationsweg über QIF/CSV-Export."
+
+# ---------------------- Karten ----------------------
+
+- commercial: "Google Maps"
+  category: "Karten / Navigation"
+  keywords: ["google maps", "karten"]
+  alternatives:
+    - name: "OpenStreetMap (OsmAnd, Organic Maps)"
+      url: "https://www.openstreetmap.org/"
+      license: "ODbL-1.0"
+      platforms: ["linux", "windows", "macos", "web"]
+      file_compat:
+        read:  [".gpx", ".kml", ".osm"]
+        write: [".gpx", ".kml"]
+        caveats: "Offline-Karten via OsmAnd oder Organic Maps; Routing pro Region herunterladen."

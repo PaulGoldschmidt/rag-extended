@@ -179,3 +179,15 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# --- rag-extended ---
+.DS_Store
+.cache/huggingface/
+linux-cli/chroma_db/
+linux-cli/eval/results/
+# Heruntergeladene Quellinhalte (fremde Lizenzen) nie committen —
+# nur Beschreibung, Scraper und Konfiguration der Quellen sind Teil des Repos.
+linux-cli/ingest/sources/*/*
+!linux-cli/ingest/sources/*/MANIFEST.yaml
+!linux-cli/ingest/sources/*/README.md
+!linux-cli/ingest/sources/ubuntuusers_de/scrape.py
+!linux-cli/ingest/sources/ubuntuusers_de/seeds.yaml

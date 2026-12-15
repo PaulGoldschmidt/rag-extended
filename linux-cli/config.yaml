@@ -1,0 +1,50 @@
+# Zentrale Konfiguration der LinuxLLMGuidance-Pipeline.
+# Alle Pfade sind relativ zum linux-cli/-Verzeichnis.
+
+llm:
+  provider: "ollama"
+  # 9b für gute Hardware, gemma2:2b-instruct-q4_K_M für schwache Rechner.
+  model: "gemma2:9b-instruct-q4_K_M"
+  base_url: "http://localhost:11434"
+  temperature: 0.2
+  num_ctx: 4096
+
+embeddings:
+  provider: "huggingface"
+  # Multilingual (de + en). Notwendig, weil Quellen englisch und deutsch sind.
+  model: "BAAI/bge-m3"
+  device: "cpu"
+  normalize: true
+
+vector_store:
+  type: "chroma"
+  collection: "linux_kb"
+  persist_dir: "./chroma_db"
+
+chunking:
+  size: 800
+  overlap: 120
+
+retrieval:
+  k: 4
+  search_type: "mmr"
+  mmr_lambda: 0.5
+
+system_info:
+  enabled: true
+  # Felder aus rag.system_info.SystemInfo überschreiben — Beispiel:
+  #   overrides:
+  #     os_name: "Ubuntu 24.04 LTS"
+  #     package_managers: ["apt", "snap"]
+  overrides: {}
+
+sources_dir: "./ingest/sources"
+foss_alternatives: "./data/foss_alternatives.yaml"
+os_recommendations: "./data/os_recommendations.yaml"
+
+eval:
+  dataset: "./eval/dataset.yaml"
+  judge_model: "gemma2:9b-instruct-q4_K_M"
+  output_dir: "./eval/results"
+  # Deterministische Läufe für die Evaluation.
+  judge_temperature: 0.0

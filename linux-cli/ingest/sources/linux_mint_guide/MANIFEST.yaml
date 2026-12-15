@@ -1,0 +1,10 @@
+source_id: "linux_mint_guide"
+source_title: "Linux Mint User Guide"
+source_url: "https://linuxmint.com/documentation.php"
+license: "GFDL-1.3 (siehe PDF)"
+language: "de"
+retrieved_at: ""
+notes: |
+  Offizielles Benutzerhandbuch von Linux Mint, deutschsprachige Fassung.
+  Befüllung: PDF aus linuxmint.com herunterladen, in dieses Verzeichnis
+  legen und mit `python -m ingest.convert_pdf` nach Markdown wandeln.

@@ -1,0 +1,11 @@
+source_id: "arch_wiki_apps"
+source_title: "Arch Wiki — List of applications & General recommendations"
+source_url: "https://wiki.archlinux.org/title/List_of_applications"
+license: "GFDL-1.3"
+language: "en"
+retrieved_at: ""
+notes: |
+  Beste kuratierte freie Quelle für Open-Source-Software-Empfehlungen.
+  Befüllung: XML-Dump filtern auf "List_of_applications" und
+  "General_recommendations" plus deren Unterseiten; nach Markdown
+  konvertieren.

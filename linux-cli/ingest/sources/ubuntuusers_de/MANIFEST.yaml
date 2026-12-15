@@ -1,0 +1,11 @@
+source_id: "ubuntuusers_de"
+source_title: "ubuntuusers.de Wiki (Auswahl)"
+source_url: "https://wiki.ubuntuusers.de/"
+license: "CC-BY-NC-SA-3.0 DE"
+language: "de"
+retrieved_at: ""
+notes: |
+  Hochwertige deutschsprachige Linux-FAQ. Wegen NC-Klausel nur für die
+  akademische Auswertung verwendet, keine Wiederveröffentlichung.
+  Befüllung: offiziellen XML-Dump ziehen, Namespaces "Einstieg",
+  "Software" und "Hardware" filtern, nach Markdown konvertieren.
